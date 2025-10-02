@@ -37,7 +37,8 @@ app.notFound((ctx) =>
   ctx.json({ error: "Not Found", status: Status.Error }, 404)
 );
 
-serve({ fetch: app.fetch, port: 4784 }, (info) => {
+const port = Number(process.env.PORT) || 4784;
+serve({ fetch: app.fetch, port }, (info) => {
   log.info(`Server running on port ${info.port}`);
 });
 
